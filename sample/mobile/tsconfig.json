@@ -1,0 +1,4 @@
+{
+  "extends": "@master/js-config/tsconfig/react-native.json",
+  "include": ["src"]
+}

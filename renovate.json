@@ -1,0 +1,42 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "labels": ["dependencies"],
+  "dependencyDashboard": true,
+  "enabledManagers": ["npm", "github-actions"],
+  "prConcurrentLimit": 3,
+  "schedule": ["before 6am on monday"],
+  "packageRules": [
+    {
+      "description": "The lint toolchain moves as a unit, so a plugin never lands against an incompatible core.",
+      "groupName": "eslint",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "eslint",
+        "@eslint/{/,}**",
+        "eslint-plugin-{/,}**",
+        "eslint-config-{/,}**",
+        "typescript-eslint",
+        "globals"
+      ]
+    },
+    {
+      "description": "Prettier and its plugins have to agree on the plugin API.",
+      "groupName": "prettier",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["prettier", "prettier-plugin-{/,}**"]
+    },
+    {
+      "description": "Sample-only dev dependencies. They pin nothing for consumers, so one PR is enough.",
+      "groupName": "sample toolchain",
+      "matchManagers": ["npm"],
+      "matchFileNames": ["sample/**"],
+      "matchPackageNames": ["react", "@types/{/,}**", "typescript", "knip", "tailwindcss"]
+    },
+    {
+      "description": "Actions are SHA-pinned, so these PRs are pin refreshes rather than feature changes.",
+      "groupName": "github actions",
+      "matchManagers": ["github-actions"]
+    }
+  ]
+}

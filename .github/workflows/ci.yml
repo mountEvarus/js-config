@@ -1,0 +1,44 @@
+name: CI
+
+# Runs the shared config against the samples. The samples exist precisely so this runs: they
+# prove the exports still resolve and the rules still apply before any app picks the change up
+# via its submodule bump.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [web, mobile, node]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter @master/js-config-sample-${{ matrix.sample }} run lint
+
+      - run: pnpm --filter @master/js-config-sample-${{ matrix.sample }} run format:check
+
+      - run: pnpm --filter @master/js-config-sample-${{ matrix.sample }} run typecheck
+
+      - name: knip
+        if: matrix.sample == 'web'
+        run: pnpm --filter @master/js-config-sample-web run knip

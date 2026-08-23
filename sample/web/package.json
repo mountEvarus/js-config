@@ -1,0 +1,24 @@
+{
+  "name": "@master/js-config-sample-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format:check": "prettier --check .",
+    "knip": "knip",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.2.4"
+  },
+  "devDependencies": {
+    "@master/js-config": "workspace:*",
+    "@types/react": "19.2.14",
+    "eslint": "9.39.4",
+    "knip": "5.88.1",
+    "prettier": "3.8.1",
+    "tailwindcss": "4.2.2",
+    "typescript": "5.9.3"
+  }
+}
